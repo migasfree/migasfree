@@ -165,6 +165,9 @@ def get_source_file(request):
     resource = _path.split('/src/{}/EXTERNAL/{}/'.format(project_name, source_name))[1]
 
     _file_local = os.path.join(settings.MIGASFREE_PUBLIC_DIR, _path.split('/src/')[1])
+    _public_dir = os.path.normpath(settings.MIGASFREE_PUBLIC_DIR)
+    if not os.path.normpath(_file_local).startswith(_public_dir + os.sep):
+        raise Http404
 
     # FIXME PMS dependency
     if not (_file_local.endswith('.deb') or _file_local.endswith('.rpm')):  # is a metadata file
